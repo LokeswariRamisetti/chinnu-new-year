@@ -249,22 +249,40 @@ function celebrate() {
 const music = document.getElementById("music");
 const musicBtn = document.getElementById("musicBtn");
 
-
-
 music.volume = 1;
+
+function playMusic() {
+    music.play()
+        .then(() => {
+            musicBtn.innerHTML = "⏸ Pause Music";
+        })
+        .catch(() => {
+            musicBtn.innerHTML = "🎵 Tap to Play Music";
+        });
+}
+
+// Automatic play when website opens
+window.addEventListener("load", () => {
+    playMusic();
+});
+
+// Play after first screen interaction if blocked
+document.addEventListener("click", () => {
+    if (music.paused) {
+        playMusic();
+    }
+}, { once: true });
 
 function toggleMusic() {
     if (music.paused) {
-        music.play()
-            .then(() => {
-                musicBtn.innerHTML = "⏸ Pause Music";
-            })
-            .catch((error) => {
-                console.log("Music error:", error);
-                musicBtn.innerHTML = "🎵 Play Music";
-            });
+        playMusic();
     } else {
         music.pause();
         musicBtn.innerHTML = "🎵 Play Music";
     }
 }
+
+
+
+
+       
