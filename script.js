@@ -248,24 +248,22 @@ function celebrate() {
 }
 const music = document.getElementById("music");
 const musicBtn = document.getElementById("musicBtn");
-// Automatic music when website opens
-window.addEventListener("load", function () {
 
-    music.volume = 1;
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
 
-    music.play().then(() => {
-        musicBtn.innerHTML = "⏸ Pause Music";
-    }).catch(() => {
-        musicBtn.innerHTML = "🎵 Music blocked by browser";
-    });
+music.volume = 1;
 
-});
-
-// Music play / pause
 function toggleMusic() {
     if (music.paused) {
-        music.play();
-        musicBtn.innerHTML = "⏸ Pause Music";
+        music.play()
+            .then(() => {
+                musicBtn.innerHTML = "⏸ Pause Music";
+            })
+            .catch((error) => {
+                console.log("Music error:", error);
+                musicBtn.innerHTML = "🎵 Play Music";
+            });
     } else {
         music.pause();
         musicBtn.innerHTML = "🎵 Play Music";
