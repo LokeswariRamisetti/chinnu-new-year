@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1024">
+<title>For My Buji Nanna gaa❤️❤️❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080507;
+    color: white;
+    font-family: Poppins, sans-serif;
+    overflow: hidden;
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    background:
+        radial-gradient(ellipse at center, #4b0919, #18060d 55%, #080507);
+    overflow-y: auto;
+}
+
+.screen.active {
+    display: flex;
+    animation: enter 0.7s ease;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: scale(1.04);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.content {
+    width: 100%;
+    max-width: 650px;
+    padding: 25px 10px;
+}
+
+.tag {
+    color: #ff8096;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+h1 {
+    font-size: clamp(48px, 9vw, 85px);
+    margin-bottom: 20px;
+}
+
+h1 span, h2 {
+    color: #ff4265;
+}
+
+h2 {
+    font-size: clamp(35px, 7vw, 55px);
+    margin-bottom: 25px;
+}
+
+h3 {
+    color: #ff8298;
+    font-size: 26px;
+    margin: 20px 0;
+}
+
+p {
+    color: #e2cbd1;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.heart {
+    font-size: 65px;
+    margin-bottom: 25px;
+    animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+.btn {
+    background: linear-gradient(120deg, #ff3159, #a00027);
+    color: white;
+    padding: 15px 35px;
+    border: 1px solid #ff8096;
+    border-radius: 35px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 20px;
+    box-shadow: 0 0 25px #ff174455;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px #ff1744;
+}
+
+.back {
+    display: block;
+    background: transparent;
+    color: #d9a5b0;
+    border: none;
+    margin: 30px auto 0;
+    cursor: pointer;
+}
+
+.card {
+    background: #ffffff0b;
+    border: 1px solid #ff426555;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 20px auto;
+    max-width: 520px;
+    box-shadow: 0 0 35px #ff174411;
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 190px;
+    border: 1px dashed #ff7187;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    color: #ff9aad;
+    margin-bottom: 20px;
+    background: #ff17440b;
+}
+
+.letter {
+    text-align: left;
+    background: #ffffff0b;
+    border: 1px solid #ff4265;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 550px;
+    margin: auto;
+}
+
+.signature {
+    text-align: right;
+    color: #ff8298;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+}
+
+.music {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 100;
+    background: #280812;
+    color: white;
+    border: 1px solid #ff4265;
+    border-radius: 25px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.progress {
+    position: fixed;
+    top: 22px;
+    left: 20px;
+    color: #ff91a5;
+    font-size: 12px;
+    letter-spacing: 2px;
+    z-index: 10;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.particle {
+    position: absolute;
+    bottom: -30px;
+    animation: float 7s linear forwards;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.big {
+    font-size: clamp(55px, 12vw, 100px);
+    color: #ff3159;
+    text-shadow: 0 0 35px #ff1744;
+}
+
+@media(max-width: 500px) {
+    .card, .letter {
+        padding: 22px;
+    }
+}
+
+/* FULL SCREEN LOVE TRANSITION */
+.love-burst {
+    position: fixed;
+    z-index: 60;
+    pointer-events: none;
+    font-size: 35px;
+    animation: lovePop 1.8s ease-out forwards;
+}
+
+@keyframes lovePop {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    30% {
+        opacity: 1;
+        transform: scale(1.5) rotate(25deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.4) translateY(-180px) rotate(60deg);
+    }
+}
+
+/* FIREWORKS BACKGROUND */
+#fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    display: none;
+}
+
+.screen.active {
+    display: flex;
+    animation: enter 0.7s ease;
+}
+/* CONTINUOUS FALLING LOVE SYMBOLS */
+
+.falling-love {
+    position: fixed;
+    top: -40px;
+    z-index: 9999;
+    pointer-events: none;
+    user-select: none;
+    animation-name: loveRain;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+@keyframes loveRain {
+    0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* PAGE CHANGE LOVE POPUP */
+
+.love-burst {
+    position: fixed;
+    z-index: 10000;
+    pointer-events: none;
+    animation: lovePop 2.5s ease-out forwards;
+}
+
+@keyframes lovePop {
+    0% {
+        transform: scale(0.2);
+        opacity: 0;
+    }
+
+    30% {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.7) translateY(-100px);
+        opacity: 0;
+    }
+}
+
+/* FULL SCREEN FIREWORKS */
+
+#fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9998;
+    pointer-events: none;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop autoplay preload="auto">
+    <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" onclick="toggleMusic()" id="musicBtn">
+    🎵 Music
+</button>
+
+<div class="progress" id="progress">01 / 05</div>
+<div id="particles"></div>
+<canvas id="fireworksCanvas"></canvas>
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="page1">
+<div class="content">
+    <div class="heart">❤️</div>
+    <p class="tag">A SPECIAL GIFT FOR SOMEONE SPECIAL</p>
+    <h1>Bujii, <span>Nanna gaa😘😘😘❤️</span></h1>
+    <h3>Nanna gaa Nikosam okatti wait chesthundhi raaaa.......</h3>
+    <p>Before we welcome 2027,Na Heart llo nunchi nikosam okati ready chesannu Nannaa..</p>
+    <button class="btn" onclick="nextPage(2)">
+        Nanna Your Surprise ❤️
+    </button>
+</div>
+</section>
+
+<!-- SCREEN 2 -->
+<section class="screen" id="page2">
+<div class="content">
+    <p class="tag">CHAPTER ONE</p>
+    <div class="heart">💕</div>
+    <h2>Our Love Story</h2>
+    <div class="card">
+        <h3>Every Story Has A Beginning...</h3>
+        <p>
+        Starting llo Naku theliyaledhu Nanna Nuvu Naku eroju intha important avuthavanni😘😘😘.
+            Nuvu naku parichayam aiyy 9 years avuthundhi Nanna💕💕💕.
+        NA Life llo Istamainadhi amana vundhi antee adhi nuve raa Pandhii🐷🐷🐷.
+        Naku nitho matladina prathi mataa Na mokam pai chirunavu thepisthundhi raa🤗🤗🤗🤗
+        </p>
+        <p>
+        Repu em jarigidhoo Naku theliyadhu raa,
+        Kani Nuvu na life llo vunnandhuku Nenu chala happy Ga vunnannu Nanna gaaa😍😍😍.
+        Elage ninnu na life llo vunchukovatam na badhyatha raa💞💞💞💞. 
+        It's My Promise raa Nanna💯💯💯💯.
+        </p>
+    </div>
+    <button class="btn" onclick="nextPage(3)">
+        Continue Our Story NAnna❤️
+    </button>
+    <button class="back" onclick="nextPage(1)">← Go Back</button>
+</div>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen" id="page3">
+<div class="content">
+    <p class="tag">CHAPTER TWO</p>
+    <h2>Our Memories 📸</h2>
+    <div class="card">
+        
+<img
+    src="memory.webp.png"
+    alt="Our Beautiful Memory"
+    style="
+        width: 100%;
+        height: 400px;
+        object-fit: contain;
+        border-radius: 15px;
+        margin-bottom: 20px;
+    "
+>
+
+        <h3>Beautiful Moments Raa Chinnu gaa😘😘😘</h3>
+        <p>
+        Rey Pandhi Nithoo illa prathi Roju dhigalli raa.
+        Nitho prathi gnapakam poguchesukovalli raa🤗🤗🤗🤗.
+        Alagee Nuvu Nenu sampadhinchukunaa Gold Raaa Nanna❤️❤️❤️. 
+        Diamond analedhu anni feel avakee diamond manam konalemu 
+        Kadha raa Andhuke nuvu Na Gold Viii raa pandhiiii.....😘😘😘
+        </p>
+        <p>More memories are waiting for us! ♾️</p>
+    </div>
+    <button class="btn" onclick="nextPage(4)">
+        One More Surprise Nanna 💌
+    </button>
+    <button class="back" onclick="nextPage(2)">← Go Back</button>
+</div>
+</section>
+
+<!-- SCREEN 4 -->
+<section class="screen" id="page4">
+<div class="content">
+    <p class="tag">CHAPTER THREE</p>
+    <h2>A Letter For You 💌</h2>
+    <div class="letter">
+        <h3>My Dear Nanna gaa, ❤️</h3>
+        <p>
+        Naa feelings express cheyadaniki naaku eppudu
+        saryaina maatalu dorakakapovachu🥺🥺🥺. 
+        Kaani naa manasulo neeku oka special place undi raaa💞💞💞💞.
+        </p>
+        <p>
+        Naa life lo oka bhaagamainanduku chala Chala 
+        Thanks raa pandhiii Verudu Kumar Varma😍😍😍. 
+        Neetho inka enno navvulu, santhoshalluu, andamaina 
+        Gnapakaalu panchukovalani undi raa🤗🤗🤗.
+        </p>
+        <p>
+        Manam 2027 loki adugupeduthunna ee samayamlo, 
+        gadiche prathi roju mana bandham inka 
+        Andanga maaralani korukuntunnanu raaa🥰🥰🥰.
+        </p>
+        <p class="signature">
+        Forever yours,<br>
+        Thalli❤️❤️❤️❤️
+        </p>
+    </div>
+    <button class="btn" onclick="nextPage(5)">
+        Open The Final Surprise 🎁
+    </button>
+    <button class="back" onclick="nextPage(3)">← Go Back</button>
+</div>
+</section>
+
+<!-- SCREEN 5 -->
+<section class="screen" id="page5">
+<div class="content">
+    <p class="tag">OUR NEXT CHAPTER</p>
+    <div class="big">2027</div>
+    <div class="heart">❤️</div>
+    <h2>Happy New Year, Nanna gaa😘😘😘!</h2>
+    <p>
+    New year. New dreams. New memories.
+    Na Favorite Person matram Nuve raa
+     NAnna gaaaa💕💕💕
+    </p>
+    <div class="card">
+        <h3>One Wish For This New Year raa...</h3>
+        <p>
+        I want you in every chapter of my life.
+        Let's make 2027 a beautiful memory together.
+        Idhi antha kadhu kanni I love you so much raa Nanna gaaaa💕💕💕
+        Antha antee Na pranam vidiche  pette antha varaku raaa💯💯💯
+    </p>
+        
+<div style="
+    display: flex;
+    justify-content: center;
+    margin: 25px auto;
+">
+    <img
+        src="second-photo.png"
+        alt="My Chinnu"
+        style="
+            width: 180px;
+            height: 230px;
+            object-fit: cover;
+            border: 4px solid #ff4265;
+            border-radius: 18px;
+            padding: 5px;
+            box-shadow: 0 0 25px #ff1744;
+        "
+    >
+</div>
+
+        <h3>Forever & Always ❤️</h3>
+    </div>
+    <p>With endless love, Ni Loke nni raaa🥰🥰🥰.</p>
+    <button class="btn" onclick="celebrate()">
+        Celebrate Our Love 🎆
+    </button>
+    <button class="back" onclick="nextPage(1)">Start Again ↺</button>
+</div>
+</section>
+
+
+<script src="script.js"></script>
+<audio id="music" loop>
+    <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+
+</body>
+</html>
