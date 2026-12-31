@@ -249,8 +249,7 @@ function celebrate() {
 const music = document.getElementById("music");
 const musicBtn = document.getElementById("musicBtn");
 
-const music = document.getElementById("music");
-const musicBtn = document.getElementById("musicBtn");
+
 
 music.volume = 1;
 
